@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Brand palette (custom — deliberately not default Tailwind hues) ---- */
+  --color-ink-950: #060d0b;
+  --color-ink-900: #0a1512;
+  --color-ink-800: #10201b;
+  --color-ink-700: #1a2f28;
+  --color-ink-600: #2a4239;
+  --color-ink-500: #476156;
+  --color-ink-400: #6c857a;
+  --color-ink-300: #9aada4;
+  --color-ink-200: #c6d2cc;
+  --color-ink-100: #e3e9e6;
+
+  --color-paper: #f7f6f2;
+  --color-paper-dim: #efeee8;
+
+  --color-brand-50: #eff8f4;
+  --color-brand-100: #d6ede2;
+  --color-brand-200: #a9d9c6;
+  --color-brand-300: #71bfa4;
+  --color-brand-400: #3f9f80;
+  --color-brand-500: #17805f;
+  --color-brand-600: #0b5c46;
+  --color-brand-700: #084a39;
+  --color-brand-800: #06392c;
+  --color-brand-900: #042a21;
+
+  --color-signal-100: #f2fbd8;
+  --color-signal-200: #e4f8ac;
+  --color-signal-300: #d2f27f;
+  --color-signal-400: #c2ea55;
+  --color-signal-500: #a8d431;
+
+  --color-clay-100: #fdece7;
+  --color-clay-300: #f4b8a5;
+  --color-clay-500: #d9613f;
+  --color-clay-600: #b84c2e;
+
+  --color-amber-soft: #f4a836;
+
+  /* ---- Type ---- */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  /* ---- Elevation: layered, colour-tinted, low opacity ---- */
+  --shadow-raise: 0 1px 1px rgba(6, 13, 11, 0.04),
+    0 2px 4px rgba(6, 13, 11, 0.04), 0 6px 12px -4px rgba(6, 13, 11, 0.06);
+  --shadow-float: 0 1px 2px rgba(6, 13, 11, 0.05),
+    0 8px 16px -6px rgba(6, 13, 11, 0.08),
+    0 24px 40px -20px rgba(6, 13, 11, 0.14);
+  --shadow-lift: 0 2px 4px rgba(6, 13, 11, 0.05),
+    0 16px 32px -12px rgba(6, 13, 11, 0.12),
+    0 48px 80px -32px rgba(6, 13, 11, 0.22);
+
+  --ease-spring: cubic-bezier(0.22, 1.14, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.22, 0.68, 0.28, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  p {
+    line-height: 1.7;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-signal-200);
+    color: var(--color-ink-900);
+  }
+}
+
+@layer components {
+  /* Layered radial field + grain, used on dark sections */
+  .field-dark {
+    background-color: var(--color-ink-900);
+    background-image: radial-gradient(
+        60rem 32rem at 12% -10%,
+        rgba(23, 128, 95, 0.38),
+        transparent 62%
+      ),
+      radial-gradient(
+        44rem 28rem at 92% 8%,
+        rgba(194, 234, 85, 0.12),
+        transparent 60%
+      ),
+      radial-gradient(
+        50rem 40rem at 50% 118%,
+        rgba(11, 92, 70, 0.5),
+        transparent 65%
+      );
+  }
+
+  .field-paper {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(
+        48rem 30rem at 8% -8%,
+        rgba(23, 128, 95, 0.07),
+        transparent 60%
+      ),
+      radial-gradient(
+        40rem 26rem at 96% 4%,
+        rgba(244, 168, 54, 0.08),
+        transparent 62%
+      );
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+  }
+
+  .hairline {
+    border: 1px solid rgba(10, 21, 18, 0.08);
+  }
+
+  .hairline-dark {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+}
+
+/* ---- Reveal on scroll ---- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-spring);
+  will-change: transform, opacity;
+}
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes dsa-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.animate-pop-in {
+  animation: dsa-pop-in 0.45s var(--ease-spring) both;
+}
+
+@keyframes dsa-pulse-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+.animate-pulse-ring {
+  animation: dsa-pulse-ring 2.4s var(--ease-out-soft) infinite;
+}
+
+@keyframes dsa-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-marquee {
+  animation: dsa-marquee 42s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
